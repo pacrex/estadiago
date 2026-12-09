@@ -1,0 +1,227 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EstadíaGo</title>
+<meta name="theme-color" content="#134E4A">
+<meta name="description" content="Seguimiento de estadías y prácticas profesionales.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EstadíaGo">
+<style>html,body{margin:0;height:100%;font-family:Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}#root{height:100%}button{font-family:inherit;cursor:pointer}@keyframes carga{from{transform:translateX(-100%)}to{transform:translateX(0)}}textarea,input,select{font-family:inherit}</style></head><body>
+<div id="root"></div><template id="t">
+
+<div style="width:100%;height:100%;display:flex;flex-direction:column;background:#F5F7F6;color:#14211F;font-size:14px">
+  <sc-if value="{{splash}}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;background:linear-gradient(160deg,#134E4A,#0F766E);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px">
+      <div style="width:104px;height:104px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="64" height="64" viewBox="0 0 108 108" fill="none" stroke="#0F766E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28,56 L46,74 L82,36"></path></svg></div>
+      <h1 style="margin:0;font-size:34px;font-weight:800">EstadíaGo</h1>
+      <p style="margin:0;font-size:15px;opacity:.9">Seguimiento de estadías y prácticas profesionales</p>
+      <div style="width:120px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin-top:24px;overflow:hidden"><div style="width:100%;height:4px;background:#fff;animation:carga 1.8s linear"></div></div>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-height:0;background:#F5F7F6;overflow:hidden;display:flex;flex-direction:column">
+    <div style="height:56px;flex:none;background:#134E4A;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px">
+      <span style="font-size:17px;font-weight:700">{{title}}</span>
+      <sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}"><button onClick="{{ logout }}" style="min-height:44px;padding:0 6px;border:0;background:transparent;color:#fff;font-size:13px;font-weight:600">Salir</button></sc-if>
+    </div>
+    <div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px">
+
+      <sc-if value="{{isLogin}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px;padding-top:40px">
+          <div style="width:64px;height:64px;border-radius:18px;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800">E</div>
+          <h1 style="margin:0;font-size:26px;font-weight:800">EstadíaGo</h1>
+          <p style="margin:0;color:#5B6B68">Seguimiento de estadías y prácticas profesionales.</p>
+          <label for="correo" style="font-weight:600;font-size:13px">Correo institucional</label>
+          <input id="correo" type="email" placeholder="nombre@universidad.edu.mx" style="height:48px;border:1px solid #DCE5E3;border-radius:10px;padding:0 12px;font-size:14px;background:#fff">
+          <label for="clave" style="font-weight:600;font-size:13px">Contraseña</label>
+          <input id="clave" type="password" placeholder="••••••••" style="height:48px;border:1px solid #DCE5E3;border-radius:10px;padding:0 12px;font-size:14px;background:#fff">
+          <button onClick="{{ goAlumno }}" style="height:48px;border:0;border-radius:10px;background:#0F766E;color:#fff;font-weight:700;font-size:15px">Entrar como alumno</button>
+          <button onClick="{{ goAsesor }}" style="height:48px;border:1px solid #0F766E;border-radius:10px;background:#fff;color:#0F766E;font-weight:700;font-size:15px">Entrar como asesor</button><button onClick="{{ goCoord }}" style="height:48px;border:1px solid #0F766E;border-radius:10px;background:#fff;color:#0F766E;font-weight:700;font-size:15px">Entrar como coordinador</button><span style="text-align:center;color:#0F766E;font-weight:600;font-size:13px">Olvidé mi contraseña</span><sc-if value="{{canInstall}}" hint-placeholder-val="{{ false }}"><button onClick="{{ install }}" style="height:48px;border:0;border-radius:10px;background:#134E4A;color:#fff;font-weight:700;font-size:15px">Instalar EstadíaGo en este dispositivo</button></sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{aInicio}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><h1 style="margin:0;font-size:22px;font-weight:700">Hola, Mariana</h1><span style="color:#5B6B68;font-size:12px">Expediente · Estadía enero–abril 2027</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px"><b style="font-size:24px">4</b><div style="font-size:12px;color:#5B6B68">Aprobados</div></div>
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px"><b style="font-size:24px">1</b><div style="font-size:12px;color:#5B6B68">En revisión</div></div>
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px"><b style="font-size:24px">1</b><div style="font-size:12px;color:#5B6B68">Corrección</div></div>
+          </div>
+          <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:14px">
+            <div style="display:flex;justify-content:space-between"><h2 style="margin:0;font-size:16px;font-weight:600">Avance del expediente</h2><span style="font-family:'Roboto Mono',monospace;font-size:12px;color:#5B6B68">4 de 9</span></div>
+            <div style="height:8px;background:#DCE5E3;border-radius:4px;margin-top:10px"><div style="width:44%;height:8px;background:#0F766E;border-radius:4px"></div></div>
+          </div>
+          <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <h2 style="margin:0;font-size:16px;font-weight:600">Acciones pendientes</h2>
+            <div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>Subir carta de presentación</b><div style="font-size:12px;color:#5B6B68">Vence el 15 de diciembre</div></div><button onClick="{{ goSubir }}" style="min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#0F766E;color:#fff;font-weight:600">Subir</button></div>
+            <div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>Corregir plan de trabajo</b><div style="font-size:12px;color:#5B6B68">Tu asesor dejó un comentario</div></div><button onClick="{{ goDocs }}" style="min-height:44px;padding:0 16px;border:1px solid #0F766E;border-radius:10px;background:#fff;color:#0F766E;font-weight:600">Ver</button></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{aDocs}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h1 style="margin:0;font-size:22px;font-weight:700">Mis documentos</h1>
+          <div style="display:flex;gap:6px">
+            <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+              <button onClick="{{ f.go }}" style="min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #0F766E;font-size:13px;font-weight:600;background:{{f.bg}};color:{{f.fg}}">{{f.label}}</button>
+            </sc-for>
+          </div>
+          <sc-for list="{{docs}}" as="d" hint-placeholder-count="5">
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px">
+              <div style="flex:1"><b>{{d.name}}</b><div style="font-family:'Roboto Mono',monospace;font-size:12px;color:#5B6B68">{{d.meta}}</div></div>
+              <span style="padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;background:{{d.bg}};color:{{d.fg}}">{{d.estado}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{aSubir}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h1 style="margin:0;font-size:22px;font-weight:700">Subir documento</h1>
+          <label for="tipo" style="font-weight:600;font-size:13px">Tipo de documento</label>
+          <select id="tipo" style="height:48px;border:1px solid #DCE5E3;border-radius:10px;padding:0 10px;font-size:14px;background:#fff"><option>Carta de presentación</option><option>Plan de trabajo</option><option>Seguro facultativo</option></select>
+          <div style="border:2px dashed #0F766E;border-radius:12px;padding:24px;text-align:center;color:#0F766E;font-weight:600;background:#fff">Seleccionar archivo PDF</div>
+          <button onClick="{{ sendDoc }}" style="height:48px;border:0;border-radius:10px;background:#0F766E;color:#fff;font-weight:700;font-size:15px">Enviar</button>
+          <sc-if value="{{docSent}}" hint-placeholder-val="{{ false }}"><div style="background:#FEF3C7;color:#92400E;border-radius:10px;padding:12px;font-weight:600">Documento enviado. Estado: En revisión.</div></sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{aBit}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h1 style="margin:0;font-size:22px;font-weight:700">Bitácora semanal</h1>
+          <span style="font-family:'Roboto Mono',monospace;font-size:12px;color:#5B6B68">Semana 3 · 18 al 22 de enero</span>
+          <label for="act" style="font-weight:600;font-size:13px">Actividades realizadas</label>
+          <textarea id="act" rows="6" placeholder="Describe lo que hiciste esta semana" style="border:1px solid #DCE5E3;border-radius:10px;padding:12px;font-size:14px;background:#fff;resize:none"></textarea>
+          <button onClick="{{ sendBit }}" style="height:48px;border:0;border-radius:10px;background:#0F766E;color:#fff;font-weight:700;font-size:15px">Enviar avance</button>
+          <sc-if value="{{bitSent}}" hint-placeholder-val="{{ false }}"><div style="background:#DCFCE7;color:#166534;border-radius:10px;padding:12px;font-weight:600">Avance enviado. Tu asesor recibió un aviso.</div></sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{sAlumnos}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div><h1 style="margin:0;font-size:22px;font-weight:700">Alumnos asignados</h1><span style="color:#5B6B68;font-size:12px">Dra. Laura Gómez · 3 alumnos</span></div>
+          <sc-for list="{{alumnos}}" as="a" hint-placeholder-count="3">
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px">
+              <div style="flex:1"><b>{{a.name}}</b><div style="font-family:'Roboto Mono',monospace;font-size:12px;color:#5B6B68">{{a.mat}} · {{a.avance}}</div></div>
+              <button onClick="{{ goRevisar }}" style="min-height:44px;padding:0 14px;border:1px solid #0F766E;border-radius:10px;background:#fff;color:#0F766E;font-weight:600">{{a.accion}}</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{sRevisar}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div><h1 style="margin:0;font-size:22px;font-weight:700">Revisar entrega</h1><span style="color:#5B6B68;font-size:12px">Mariana Ruiz · Plan de trabajo</span></div>
+          <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:14px"><b>plan_de_trabajo.pdf</b><div style="font-family:'Roboto Mono',monospace;font-size:12px;color:#5B6B68">PDF · 980 KB · 12 ene</div></div>
+          <label for="fb" style="font-weight:600;font-size:13px">Retroalimentación</label>
+          <textarea id="fb" rows="4" placeholder="Escribe tus comentarios" style="border:1px solid #DCE5E3;border-radius:10px;padding:12px;font-size:14px;background:#fff;resize:none"></textarea>
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ approve }}" style="flex:1;height:48px;border:0;border-radius:10px;background:#0F766E;color:#fff;font-weight:700">Aprobar</button>
+            <button onClick="{{ fix }}" style="flex:1;height:48px;border:1px solid #0F766E;border-radius:10px;background:#fff;color:#0F766E;font-weight:700">Pedir corrección</button>
+          </div>
+          <sc-if value="{{revMsg}}" hint-placeholder-val="{{ false }}"><div style="background:#DCFCE7;color:#166534;border-radius:10px;padding:12px;font-weight:600">{{revMsg}}</div></sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{cPanel}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h1 style="margin:0;font-size:22px;font-weight:700">Panel de control</h1>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px"><b style="font-size:24px">48</b><div style="font-size:12px;color:#5B6B68">Alumnos en estadía</div></div>
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px"><b style="font-size:24px">12</b><div style="font-size:12px;color:#5B6B68">Asesores activos</div></div>
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px"><b style="font-size:24px">5</b><div style="font-size:12px;color:#5B6B68">Sin asesor</div></div>
+            <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px"><b style="font-size:24px">3</b><div style="font-size:12px;color:#5B6B68">Alumnos atrasados</div></div>
+          </div>
+          <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <h2 style="margin:0;font-size:16px;font-weight:600">Alumnos atrasados</h2>
+            <div style="display:flex;justify-content:space-between"><span>Diego Ramírez</span><span style="padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;background:#FEE2E2;color:#991B1B">2 semanas</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Valeria Torres</span><span style="padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;background:#FEF3C7;color:#92400E">1 semana</span></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{cAsign}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h1 style="margin:0;font-size:22px;font-weight:700">Asignaciones</h1>
+          <span style="color:#5B6B68;font-size:12px">Alumnos sin asesor</span>
+          <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px">
+            <div style="flex:1"><b>Diego Ramírez</b><div style="font-family:'Roboto Mono',monospace;font-size:12px;color:#5B6B68">{{asignInfo}}</div></div>
+            <button onClick="{{ assign }}" style="min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#0F766E;color:#fff;font-weight:600">{{asignBtn}}</button>
+          </div>
+          <div style="background:#fff;border:1px solid #DCE5E3;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px">
+            <div style="flex:1"><b>Valeria Torres</b><div style="font-family:'Roboto Mono',monospace;font-size:12px;color:#5B6B68">Sin asesor</div></div>
+            <button style="min-height:44px;padding:0 16px;border:1px solid #0F766E;border-radius:10px;background:#fff;color:#0F766E;font-weight:600">Asignar</button>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+    <sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
+      <div style="height:64px;flex:none;background:#fff;border-top:1px solid #DCE5E3;display:flex">
+        <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+          <button onClick="{{ n.go }}" style="flex:1;border:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:{{n.color}}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{n.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>{{n.label}}
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div></template>
+<script>
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(o){Object.assign(this.state,o);draw()}}
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { role:'splash', screen:'splash', canInstall:false, filter:'Todos', docSent:false, bitSent:false, revMsg:'', assigned:false }; }
+  renderVals() {
+    const s = this.state, go = (role, screen) => () => this.setState({ role, screen, docSent:false, bitSent:false, revMsg:'' });
+    const P = { home:'M3 11l9-8 9 8M5 10v10h14V10', file:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5', up:'M12 16V4M7 9l5-5 5 5M4 20h16', book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5', users:'M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7', check:'M20 6L9 17l-5-5', grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', link:'M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5' };
+    const navDefs = {
+      alumno: [['inicio','Inicio',P.home],['docs','Documentos',P.file],['subir','Subir',P.up],['bit','Bitácora',P.book]],
+      asesor: [['alumnos','Alumnos',P.users],['revisar','Revisar',P.check]],
+      coord: [['panel','Panel',P.grid],['asign','Asignaciones',P.link]]
+    };
+    const nav = (navDefs[s.role] || []).map(([id,label,d]) => ({ label, d, go: go(s.role,id), color: s.screen===id ? '#0F766E' : '#5B6B68' }));
+    const roles = [['login','Acceso','login'],['alumno','Alumno','inicio'],['asesor','Asesor','alumnos'],['coord','Coordinador','panel']];
+    const roleTabs = roles.map(([r,label,sc]) => ({ label, go: go(r,sc), bg: s.role===r ? '#0F766E' : '#fff', fg: s.role===r ? '#fff' : '#0F766E' }));
+    const estados = { 'Aprobado':['#DCFCE7','#166534'], 'En revisión':['#FEF3C7','#92400E'], 'Corrección':['#FEE2E2','#991B1B'], 'Pendiente':['#E2E8F0','#475569'] };
+    const all = [['INE','PDF · 1.2 MB','Aprobado'],['Carta de aceptación','PDF · 640 KB','Aprobado'],['Seguro facultativo','PDF · 410 KB','En revisión'],['Plan de trabajo','PDF · 980 KB','Corrección'],['Carta de presentación','Sin archivo','Pendiente']];
+    const keep = { 'Todos':null, 'Pendientes':'Pendiente', 'Aprobados':'Aprobado' }[s.filter];
+    const docs = all.filter(d => !keep || d[2]===keep).map(d => ({ name:d[0], meta:d[1], estado:d[2], bg:estados[d[2]][0], fg:estados[d[2]][1] }));
+    const filters = ['Todos','Pendientes','Aprobados'].map(f => ({ label:f, go:()=>this.setState({filter:f}), bg: s.filter===f ? '#0F766E' : '#fff', fg: s.filter===f ? '#fff' : '#0F766E' }));
+    const titles = { login:'EstadíaGo', inicio:'Inicio', docs:'Documentos', subir:'Subir', bit:'Bitácora', alumnos:'Asesor', revisar:'Revisión', panel:'Coordinación', asign:'Asignaciones' };
+    return {
+      roleTabs, nav, docs, filters, title: titles[s.screen],
+      isLogin: s.screen==='login', showNav: s.screen!=='login' && s.screen!=='splash', splash: s.screen==='splash', canInstall: s.canInstall, install: ()=>{ if(window.__dip){ window.__dip.prompt(); window.__dip=null; this.setState({canInstall:false}); } },
+      aInicio: s.screen==='inicio', aDocs: s.screen==='docs', aSubir: s.screen==='subir', aBit: s.screen==='bit',
+      sAlumnos: s.screen==='alumnos', sRevisar: s.screen==='revisar', cPanel: s.screen==='panel', cAsign: s.screen==='asign',
+      goAlumno: go('alumno','inicio'), goAsesor: go('asesor','alumnos'), goCoord: go('coord','panel'), logout: go('login','login'), goSubir: go('alumno','subir'), goDocs: go('alumno','docs'), goRevisar: go('asesor','revisar'),
+      alumnos: [{name:'Mariana Ruiz',mat:'2024101',avance:'4 de 9',accion:'Revisar'},{name:'Carlos Mendoza',mat:'2024117',avance:'7 de 9',accion:'Revisar'},{name:'Sofía Núñez',mat:'2024123',avance:'9 de 9',accion:'Ver'}],
+      docSent: s.docSent, sendDoc: ()=>this.setState({docSent:true}),
+      bitSent: s.bitSent, sendBit: ()=>this.setState({bitSent:true}),
+      revMsg: s.revMsg, approve: ()=>this.setState({revMsg:'Entrega aprobada. El alumno recibió una notificación.'}), fix: ()=>this.setState({revMsg:'Corrección solicitada. El alumno fue notificado.'}),
+      assign: ()=>this.setState({assigned:true}), asignInfo: s.assigned ? 'Asesor: Dra. Laura Gómez' : 'Sin asesor', asignBtn: s.assigned ? 'Asignado' : 'Asignar'
+    };
+  }
+}
+
+const comp=new Component({});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__dip=e;comp.setState({canInstall:true})});
+window.addEventListener('appinstalled',()=>comp.setState({canInstall:false}));
+setTimeout(()=>{ if(comp.state.screen==='splash') comp.setState({role:'login',screen:'login'}) },1800);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+function get(s,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],s)}
+function interp(str,s){const m=str.match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);if(m)return get(s,m[1]);return str.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,(_,p)=>{const v=get(s,p);return v==null?'':v})}
+const NS='http://www.w3.org/2000/svg';
+function expand(n,s,out){
+ if(n.nodeType===3){out.appendChild(document.createTextNode(interp(n.textContent,s)));return}
+ if(n.nodeType!==1)return;
+ const tag=n.tagName.toLowerCase();
+ if(tag==='sc-if'){if(interp(n.getAttribute('value'),s))for(const c of n.childNodes)expand(c,s,out);return}
+ if(tag==='sc-for'){const l=interp(n.getAttribute('list'),s)||[];const as=n.getAttribute('as');l.forEach((it,i)=>{const sc=Object.assign({},s,{[as]:it,$index:i});for(const c of n.childNodes)expand(c,sc,out)});return}
+ const svg=tag==='svg'||out.namespaceURI===NS;const el=svg?document.createElementNS(NS,tag):document.createElement(tag);
+ for(const a of n.attributes){const v=interp(a.value,s);if(a.name==='onclick'&&typeof v==='function')el.addEventListener('click',v);else if(typeof v!=='function')el.setAttribute(a.name,v)}
+ for(const c of n.childNodes)expand(c,s,el);out.appendChild(el)}
+function draw(){const r=document.getElementById('root');const keep=document.activeElement&&document.activeElement.id;r.innerHTML='';const v=comp.renderVals();for(const c of document.getElementById('t').content.childNodes)expand(c,v,r)}
+draw();
+</script></body></html>

@@ -2,34 +2,357 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de privacidad – EstadíaGo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EstadíaGo – Seguimiento de estadías y prácticas profesionales</title>
+<meta name="description" content="EstadíaGo reúne a alumnos, asesores y coordinación para dar seguimiento a cada estadía: documentos, bitácora semanal y revisión.">
+<meta name="theme-color" content="#134E4A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EstadíaGo">
 <style>
-body{font-family:Roboto,Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.6;color:#14211F}
-h1{color:#0F766E}h2{margin-top:28px}
+:root{--primary:#0F766E;--dark:#134E4A;--bg:#F5F7F6;--text:#14211F;--muted:#4F5F5C;--line:#DCE5E3;--accent:#F59E0B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55;font-size:16px}
+a{color:var(--primary)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:100}.skip:focus{left:8px;top:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.logo{width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap}
+nav.menu a{color:#d9ece9;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
+nav.menu a:hover{background:rgba(255,255,255,.12);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.out{background:#fff;color:var(--primary)}
+.btn.light{background:#fff;color:var(--dark);border-color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.hero{background:linear-gradient(160deg,var(--dark),var(--primary));color:#fff;padding:56px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:20px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:18px 0;font-weight:800}
+.hero p.lead{font-size:18px;opacity:.95;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.pills li{background:rgba(255,255,255,.14);padding:8px 14px;border-radius:20px;font-size:14px}
+.phone{width:min(280px,70vw);margin:0 auto;border:9px solid #0a2b29;border-radius:36px;background:#0a2b29;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.phone img{display:block;width:100%;border-radius:26px;height:auto}
+.hero .phones{position:relative;display:flex;justify-content:center;gap:0}
+.hero .phones .phone:nth-child(2){position:absolute;right:-6px;top:56px;width:min(210px,52vw);transform:rotate(6deg);opacity:.98}
+section{padding:72px 0}
+section.alt{background:#fff}
+.eyebrow{color:var(--primary);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0 0 8px}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0 0 12px}
+.sub{color:var(--muted);max-width:720px;margin:0 0 36px;font-size:18px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+section.alt .card{background:var(--bg)}
+.card h3{margin:0 0 8px;font-size:20px}
+.card ul{padding-left:20px;margin:12px 0 0}
+.card li{margin:6px 0}
+.sin{border-top:5px solid #DC2626}.con{border-top:5px solid #16A34A}
+.role{border-top:5px solid var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--primary);background:#fff;color:var(--primary);font:inherit;font-weight:600;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--primary);color:#fff}
+.steps{display:grid;gap:16px;counter-reset:s}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.step .n{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0 0 4px;font-size:19px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:#CCFBF1;color:#115E59;margin-bottom:6px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:64px}
+.feat.rev .txt{order:2}
+.feat:last-child{margin-bottom:0}
+.feat h3{font-size:28px;margin:0 0 12px}
+.feat ul{padding-left:20px}.feat li{margin:8px 0}
+.shots{display:flex;gap:20px;overflow-x:auto;padding:8px 4px 24px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:none;width:210px;scroll-snap-align:start;text-align:center}
+.shots .phone{width:210px;border-width:7px;border-radius:30px}
+.shots figcaption{margin-top:12px;font-weight:600;font-size:15px}
+.shots figcaption small{display:block;color:var(--muted);font-weight:400}
+.install{background:linear-gradient(160deg,var(--dark),var(--primary));color:#fff}
+.install .card{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.install .sub{color:#d9ece9}
+.install h2{color:#fff}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+details p{margin:12px 0 0;color:var(--muted)}
+footer{background:var(--dark);color:#cfe5e1;padding:40px 0}
+footer a{color:#fff}
+footer .cols{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+#msgInstalar{margin-top:14px;font-weight:600}
+@media (max-width:860px){
+ nav.menu{display:none}
+ .hero .wrap,.feat{grid-template-columns:1fr}
+ .feat.rev .txt{order:0}
+ .g2,.g3{grid-template-columns:1fr}
+ .hero .phones .phone:nth-child(2){display:none}
+ section{padding:52px 0}
+}
+
+.menu-btn{display:none;background:none;border:1px solid var(--line,#cbd5d3);border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer;color:inherit}
+.video-box{max-width:820px;margin:24px auto 0}
+.video-box video{width:100%;height:auto;border-radius:16px;background:#0b2f2c;display:block}
+@media (max-width:860px){
+ .menu-btn{display:inline-block}
+ header.top .wrap{flex-wrap:wrap;gap:8px}
+ header.top .btn{padding:8px 12px;font-size:14px;white-space:nowrap}
+ .menu-btn{margin-left:auto}
+ nav.menu.open{display:flex;flex-direction:column;width:100%;order:5;gap:4px;padding:8px 0}
+ nav.menu.open a{padding:10px 4px}
+}
+@media (min-width:600px) and (max-width:1024px){.wrap{padding-left:28px;padding-right:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<h1>Política de privacidad de EstadíaGo</h1>
-<p>Última actualización: 2 de diciembre de 2026</p>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<p>EstadíaGo es una aplicación móvil desarrollada como proyecto escolar de la asignatura Desarrollo Móvil Integral. Sirve para mostrar el seguimiento de estadías y prácticas profesionales (documentos, bitácora semanal, revisión de asesores y asignaciones).</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="logo"><svg width="22" height="22" viewBox="0 0 108 108" fill="none" stroke="#0F766E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28,56 L46,74 L82,36"/></svg></span>EstadíaGo</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menuPrincipal">Menú</button>
+    <nav class="menu" id="menuPrincipal" aria-label="Principal">
+      <a href="#problema">El problema</a><a href="#roles">Para quién</a><a href="#como-funciona">Cómo funciona</a><a href="#video">Video</a><a href="#vistas">Vistas</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn light" href="app.html">Abrir la app</a>
+  </div>
+</header>
 
-<h2>Datos que recopilamos</h2>
-<p>La aplicación no recopila, almacena ni transmite datos personales. No pide registro real, no usa cuentas de usuario reales y no accede a tu ubicación, contactos, cámara, micrófono ni archivos del dispositivo.</p>
-<p>La información que se muestra dentro de la app (nombres, documentos, fechas y avances) son datos de ejemplo con fines de demostración. Lo que escribas en los campos de la app, como el correo o la bitácora, no sale de tu dispositivo.</p>
+<main id="contenido">
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="tag">Para estadías y prácticas profesionales</span>
+      <h1>Cada estadía, del expediente a la revisión, en una sola app.</h1>
+      <p class="lead">EstadíaGo reúne a alumnos, asesores y coordinación: documentos con su estado a la vista, bitácora semanal, revisión con retroalimentación y un panel para detectar a tiempo qué alumno se atrasa.</p>
+      <div class="cta">
+        <a class="btn light" href="app.html">Probar la app</a>
+        <button class="btn ghost" type="button" data-instalar>Instalar la app</button>
+      </div>
+      <ul class="pills">
+        <li>Tres perfiles en una app</li><li>Funciona sin internet</li><li>Se instala en celular y computadora</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="img/inicio.jpg" width="360" height="640" alt="Pantalla Inicio del alumno con su avance del expediente"></div>
+      <div class="phone"><img src="img/documentos.jpg" width="360" height="640" alt="Pantalla Mis documentos con estados"></div>
+    </div>
+  </div>
+</section>
 
-<h2>Uso de internet y terceros</h2>
-<p>La aplicación funciona sin conexión a internet. No incluye anuncios, herramientas de análisis ni servicios de terceros, y no comparte información con ninguna persona u organización.</p>
+<section id="problema" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">El problema</p>
+    <h2>Del papel, los correos y los mensajes sueltos a una sola app</h2>
+    <p class="sub">Hoy la información de una estadía vive en muchos lugares a la vez. EstadíaGo la reúne y muestra el mismo estado para todos.</p>
+    <div class="grid g2">
+      <div class="card sin">
+        <h3>Sin EstadíaGo</h3>
+        <ul>
+          <li>Documentos en papel, correos y chats que se pierden.</li>
+          <li>El alumno no sabe en qué estado está cada entrega.</li>
+          <li>El asesor dedica horas a revisar y reenviar correcciones.</li>
+          <li>Nadie ve a tiempo quién va atrasado.</li>
+        </ul>
+      </div>
+      <div class="card con">
+        <h3>Con EstadíaGo</h3>
+        <ul>
+          <li>Expediente digital con el estado de cada documento.</li>
+          <li>Bitácora semanal enviada directo al asesor.</li>
+          <li>Retroalimentación y aprobación en la misma app.</li>
+          <li>Panel de coordinación con alumnos atrasados.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2>Menores de edad</h2>
-<p>La aplicación no está dirigida a niños y no recopila información de ningún usuario.</p>
+<section id="roles">
+  <div class="wrap">
+    <p class="eyebrow">Para quién</p>
+    <h2>Una app, tres perfiles. Cada quien ve lo que le toca.</h2>
+    <p class="sub">Al entrar eliges tu perfil y la app te muestra solo las pantallas que necesitas.</p>
+    <div class="grid g3">
+      <div class="card role">
+        <h3>Alumno</h3>
+        <p>Sabe en todo momento qué le falta y qué sigue.</p>
+        <ul><li>Consulta su avance y acciones pendientes.</li><li>Sube sus documentos en PDF.</li><li>Ve si cada uno está aprobado o requiere corrección.</li><li>Registra su bitácora semanal.</li></ul>
+      </div>
+      <div class="card role">
+        <h3>Asesor</h3>
+        <p>Revisa más rápido y con todo en un lugar.</p>
+        <ul><li>Ve solo a sus alumnos asignados.</li><li>Abre cada entrega y escribe retroalimentación.</li><li>Aprueba o pide corrección con un toque.</li></ul>
+      </div>
+      <div class="card role">
+        <h3>Coordinación</h3>
+        <p>Ve el panorama completo y actúa a tiempo.</p>
+        <ul><li>Panel con indicadores generales.</li><li>Lista de alumnos atrasados.</li><li>Asigna un asesor a cada alumno.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2>Cambios a esta política</h2>
-<p>Si la aplicación cambia y llega a recopilar datos, esta política se actualizará antes de que eso ocurra.</p>
+<section id="como-funciona" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2>Un mismo camino, de la asignación a la aprobación</h2>
+    <p class="sub">Filtra por perfil para ver qué le toca hacer a cada quien.</p>
+    <div class="chips" role="group" aria-label="Filtrar pasos por perfil">
+      <button type="button" aria-pressed="true" data-f="todos">Todos</button>
+      <button type="button" aria-pressed="false" data-f="Coordinación">Coordinación</button>
+      <button type="button" aria-pressed="false" data-f="Alumno">Alumno</button>
+      <button type="button" aria-pressed="false" data-f="Asesor">Asesor</button>
+    </div>
+    <div class="steps" id="pasos">
+      <div class="step" data-r="Coordinación"><div class="n">1</div><div><span class="badge">Coordinación</span><h3>Asigna un asesor</h3><p>Desde Asignaciones elige al asesor de cada alumno que aún no tiene uno.</p></div></div>
+      <div class="step" data-r="Alumno"><div class="n">2</div><div><span class="badge">Alumno</span><h3>Sube sus documentos</h3><p>Elige el tipo de documento, selecciona el PDF y lo envía. Queda En revisión.</p></div></div>
+      <div class="step" data-r="Asesor"><div class="n">3</div><div><span class="badge">Asesor</span><h3>Revisa la entrega</h3><p>Abre el archivo, escribe retroalimentación y aprueba o pide una corrección.</p></div></div>
+      <div class="step" data-r="Alumno"><div class="n">4</div><div><span class="badge">Alumno</span><h3>Corrige y registra su bitácora</h3><p>Si hay corrección, vuelve a subir el documento. Cada semana envía su avance.</p></div></div>
+      <div class="step" data-r="Coordinación"><div class="n">5</div><div><span class="badge">Coordinación</span><h3>Da seguimiento</h3><p>En el Panel ve los indicadores y a los alumnos atrasados para actuar a tiempo.</p></div></div>
+    </div>
+  </div>
+</section>
 
-<h2>Contacto</h2>
-<p>Si tienes preguntas sobre esta política, escribe a: [TU CORREO ELECTRÓNICO]</p>
-<p>Responsable: José Francisco Amador Sánchez</p>
+<section id="funciones">
+  <div class="wrap">
+    <p class="eyebrow">Funciones destacadas</p>
+    <h2>Lo que hace EstadíaGo</h2>
+    <p class="sub">No es solo un lugar para subir archivos: muestra el estado y ayuda a decidir.</p>
+
+    <div class="feat">
+      <div class="txt">
+        <h3>Expediente con estados claros</h3>
+        <p>Cada documento tiene un estado con color fijo en toda la app: Pendiente, En revisión, Corrección o Aprobado.</p>
+        <ul><li>Filtros Todos, Pendientes y Aprobados.</li><li>Barra con el avance del expediente.</li><li>Acciones pendientes con su fecha límite.</li></ul>
+      </div>
+      <div><div class="phone"><img src="img/documentos.jpg" loading="lazy" width="360" height="640" alt="Lista de documentos con chips de estado"></div></div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <h3>Revisión del asesor en un solo lugar</h3>
+        <p>El asesor ve sus alumnos asignados y cuántas entregas tiene por revisar, abre cada una y responde.</p>
+        <ul><li>Retroalimentación escrita.</li><li>Aprobar o pedir corrección con un botón.</li><li>El alumno recibe el nuevo estado.</li></ul>
+      </div>
+      <div><div class="phone"><img src="img/revisar.jpg" loading="lazy" width="360" height="640" alt="Pantalla Revisar entrega del asesor"></div></div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <h3>Panel de coordinación</h3>
+        <p>Indicadores generales y la lista de alumnos atrasados, para saber a quién atender primero.</p>
+        <ul><li>Alumnos, asesores, alumnos sin asesor y atrasados.</li><li>Asignación de asesor desde el celular.</li></ul>
+      </div>
+      <div><div class="phone"><img src="img/panel.jpg" loading="lazy" width="360" height="640" alt="Panel de control de coordinación"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <p class="eyebrow">Video</p>
+    <h2>EstadíaGo en 20 segundos</h2>
+    <p class="sub">Un recorrido rápido por las pantallas principales de la aplicación.</p>
+    <div class="video-box">
+      <video controls preload="metadata" poster="media/poster.jpg" playsinline>
+        <source src="media/estadiago-demo.mp4" type="video/mp4">
+        Tu navegador no puede reproducir el video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="vistas" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Vistas de la app</p>
+    <h2>Todas las pantallas</h2>
+    <p class="sub">Desliza para ver cada vista. Mismo menú, mismos colores y mismos componentes en los tres perfiles.</p>
+    <div class="shots" tabindex="0" aria-label="Galería de pantallas">
+      <figure><div class="phone"><img src="img/login.jpg" loading="lazy" width="360" height="640" alt="Pantalla de acceso"></div><figcaption>Acceso<small>Todos</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/inicio.jpg" loading="lazy" width="360" height="640" alt="Pantalla de inicio del alumno"></div><figcaption>Inicio<small>Alumno</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/documentos.jpg" loading="lazy" width="360" height="640" alt="Pantalla de documentos"></div><figcaption>Documentos<small>Alumno</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/subir.jpg" loading="lazy" width="360" height="640" alt="Pantalla para subir documento"></div><figcaption>Subir documento<small>Alumno</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/bitacora.jpg" loading="lazy" width="360" height="640" alt="Pantalla de bitácora semanal"></div><figcaption>Bitácora semanal<small>Alumno</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/asesor.jpg" loading="lazy" width="360" height="640" alt="Pantalla de alumnos asignados"></div><figcaption>Alumnos asignados<small>Asesor</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/revisar.jpg" loading="lazy" width="360" height="640" alt="Pantalla de revisar entrega"></div><figcaption>Revisar entrega<small>Asesor</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/panel.jpg" loading="lazy" width="360" height="640" alt="Pantalla del panel de control"></div><figcaption>Panel de control<small>Coordinación</small></figcaption></figure>
+      <figure><div class="phone"><img src="img/asignaciones.jpg" loading="lazy" width="360" height="640" alt="Pantalla de asignaciones"></div><figcaption>Asignaciones<small>Coordinación</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="instalar" class="install">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#99f6e4">Instalación</p>
+    <h2>Instálala desde el navegador</h2>
+    <p class="sub">EstadíaGo es una aplicación web progresiva (PWA): se instala directamente desde el navegador, sin tienda de aplicaciones, tiene su propio ícono y funciona sin conexión.</p>
+    <p><button class="btn light" type="button" data-instalar>Instalar EstadíaGo</button></p>
+    <p id="msgInstalar" role="status"></p>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card"><h3>Android (Chrome)</h3><p>Pulsa el botón de arriba, o abre el menú ⋮ y elige <b>Instalar aplicación</b>.</p></div>
+      <div class="card"><h3>iPhone (Safari)</h3><p>Pulsa <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>.</p></div>
+      <div class="card"><h3>Computadora (Chrome o Edge)</h3><p>Pulsa el ícono de instalar al final de la barra de direcciones, o el botón de arriba.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <p class="eyebrow">Preguntas frecuentes</p>
+    <h2>Lo que suelen preguntar</h2>
+    <p class="sub"></p>
+    <details><summary>¿Funciona sin internet?</summary><p>Sí. Después de abrirla una vez con conexión, la app guarda sus archivos y funciona sin internet.</p></details>
+    <details><summary>¿Se instala como una app?</summary><p>Sí. Se instala solo desde el navegador (Chrome, Edge o Safari), sin pasar por una tienda de aplicaciones.</p></details>
+    <details><summary>¿Se guardan mis datos?</summary><p>No. Esta es una versión de demostración: los nombres, documentos y avances son datos de ejemplo y lo que escribes no sale de tu dispositivo.</p></details>
+    <details><summary>¿Qué perfiles tiene?</summary><p>Alumno, Asesor y Coordinación. En la pantalla de acceso eliges con cuál entrar; no se piden credenciales reales.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong style="color:#fff;font-size:18px">EstadíaGo</strong><br>
+      Seguimiento de estadías y prácticas profesionales.<br>
+      Proyecto académico · Desarrollo Móvil Integral
+    </div>
+    <div>Autor: José Francisco Amador Sánchez<br><a href="app.html">Abrir la app</a> · <a href="politica-de-privacidad.html">Política de privacidad</a></div>
+  </div>
+  <div class="wrap"><p class="note" style="color:#9fc2bd">© 2026 EstadíaGo · Proyecto académico sin fines comerciales. Los datos mostrados son de ejemplo.</p></div>
+</footer>
+
+<script>
+(function(){
+  var dip=null, btns=document.querySelectorAll('[data-instalar]'), msg=document.getElementById('msgInstalar');
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;});
+  window.addEventListener('appinstalled',function(){if(msg)msg.textContent='¡Listo! EstadíaGo ya está instalada.';dip=null;});
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    if(dip){dip.prompt();dip.userChoice.then(function(){dip=null;});}
+    else{
+      if(msg)msg.textContent='Si no aparece la ventana de instalación, usa el menú del navegador: "Instalar aplicación" (Chrome/Edge) o "Agregar a pantalla de inicio" (Safari).';
+      document.getElementById('instalar').scrollIntoView({behavior:'smooth'});
+    }
+  });});
+  var mb=document.querySelector('.menu-btn'), mn=document.getElementById('menuPrincipal');
+  if(mb&&mn){mb.addEventListener('click',function(){var o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+    mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');mb.setAttribute('aria-expanded','false');}});}
+  var chips=document.querySelectorAll('.chips button'), pasos=document.querySelectorAll('#pasos .step');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
+    var f=c.getAttribute('data-f');
+    pasos.forEach(function(p){p.style.display=(f==='todos'||p.getAttribute('data-r')===f)?'':'none';});
+  });});
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+})();
+</script>
 </body>
 </html>
