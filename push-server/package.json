@@ -1,0 +1,8 @@
+{
+  "name": "estadiago-push-server",
+  "version": "1.0.0",
+  "description": "Servidor de ejemplo para enviar notificaciones push a EstadiaGo",
+  "main": "enviar.js",
+  "scripts": { "claves": "web-push generate-vapid-keys", "enviar": "node enviar.js" },
+  "dependencies": { "web-push": "^3.6.7" }
+}

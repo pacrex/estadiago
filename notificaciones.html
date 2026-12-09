@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notificaciones · EstadíaGo</title>
+<meta name="theme-color" content="#134E4A"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--teal:#134E4A;--main:#0F766E;--bg:#f4f6f5;--line:#dde6e4;--muted:#5b6b68}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#17211f;line-height:1.5}
+header{background:var(--teal);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;font-weight:600;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+h1{margin:0 0 6px;font-size:28px;color:var(--teal)}h2{font-size:18px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+button{font:inherit;font-weight:700;border-radius:10px;padding:11px 16px;border:2px solid var(--main);background:var(--main);color:#fff;cursor:pointer;margin:4px 6px 4px 0}
+button.sec{background:#fff;color:var(--main)}button:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input{width:100%;font:inherit;padding:10px;border:1px solid #cdd8d6;border-radius:10px}
+.estado{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:#e5e7eb}
+.ok{background:#dcfce7;color:#166534}.no{background:#fee2e2;color:#991b1b}.pend{background:#fff3cd;color:#7a5600}
+#log{background:#0b2f2c;color:#d1fae5;border-radius:12px;padding:14px;font:13px/1.6 ui-monospace,Consolas,monospace;min-height:110px;margin:0;white-space:pre-wrap}
+.nota{font-size:14px;color:var(--muted)}
+</style></head><body>
+<header><strong>EstadíaGo</strong><a href="index.html">Inicio</a></header>
+<main>
+<h1>Notificaciones push</h1>
+<p class="sub">Ejemplo sencillo para pedir permiso, enviar y visualizar notificaciones desde la PWA.</p>
+
+<div class="card"><h2>1. Permiso</h2>
+<p>Estado actual: <span id="estado" class="estado">…</span></p>
+<button id="btnPermiso" type="button">Activar notificaciones</button>
+<p class="nota">El navegador pide permiso solo después de que el usuario pulsa el botón.</p></div>
+
+<div class="card"><h2>2. Enviar una notificación</h2>
+<label for="titulo">Título</label><input id="titulo" value="Entrega aprobada">
+<label for="cuerpo">Mensaje</label><input id="cuerpo" value="Tu asesor aprobó tu plan de trabajo.">
+<p style="margin-top:12px">
+<button id="btnAhora" type="button">Mostrar ahora</button>
+<button id="btnEn5" class="sec" type="button">Mostrar en 5 segundos</button>
+<button id="btnSim" class="sec" type="button">Simular mensaje push</button></p>
+<p class="nota"><b>Mostrar ahora:</b> la página llama a <code>showNotification</code>. <b>Simular mensaje push:</b> el service worker recibe el aviso y lo muestra, como si viniera de un servidor. Prueba también con la app cerrada o en otra pestaña (los 5 segundos).</p></div>
+
+<div class="card"><h2>3. Suscripción push real (opcional)</h2>
+<p class="nota">Para recibir push desde un servidor se necesita una clave pública VAPID. El servidor de ejemplo está en la carpeta <code>push-server</code>.</p>
+<label for="vapid">Clave pública VAPID</label><input id="vapid" placeholder="Pega aquí tu clave pública">
+<p style="margin-top:12px"><button id="btnSub" class="sec" type="button">Suscribirme</button></p>
+<p class="nota">Suscripción:</p><pre id="sub" class="nota" style="white-space:pre-wrap;word-break:break-all;margin:0">Sin suscripción.</pre></div>
+
+<div class="card"><h2>Registro</h2><pre id="log" aria-live="polite">Listo.</pre></div>
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, logEl=$('log');
+  function log(t){var h=new Date().toLocaleTimeString('es-MX');logEl.textContent=(logEl.textContent==='Listo.'?'':logEl.textContent+'\n')+h+'  '+t;}
+  var soporta=('Notification' in window)&&('serviceWorker' in navigator);
+  function pintar(){
+    var e=$('estado');
+    if(!soporta){e.textContent='No compatible';e.className='estado no';['btnPermiso','btnAhora','btnEn5','btnSim','btnSub'].forEach(function(i){$(i).disabled=true});return;}
+    var p=Notification.permission;
+    e.textContent=p==='granted'?'Permitidas':p==='denied'?'Bloqueadas':'Sin decidir';
+    e.className='estado '+(p==='granted'?'ok':p==='denied'?'no':'pend');
+  }
+  pintar();
+  function registro(){return navigator.serviceWorker.register('./sw.js').then(function(){return navigator.serviceWorker.ready;});}
+  function datos(){return {titulo:$('titulo').value||'EstadíaGo',cuerpo:$('cuerpo').value||'',tag:'demo',url:'./app.html'};}
+  function pedir(){
+    if(Notification.permission==='granted')return Promise.resolve('granted');
+    return Notification.requestPermission();
+  }
+  $('btnPermiso').onclick=function(){pedir().then(function(r){pintar();log('Permiso: '+r);});};
+  function mostrar(){
+    return pedir().then(function(r){
+      pintar();
+      if(r!=='granted'){log('No se puede mostrar: permiso '+r+'.');return;}
+      return registro().then(function(reg){
+        var d=datos();
+        return reg.showNotification(d.titulo,{body:d.cuerpo,icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',tag:'demo',data:{url:d.url}})
+          .then(function(){log('Notificación enviada: "'+d.titulo+'"');});
+      });
+    });
+  }
+  $('btnAhora').onclick=mostrar;
+  $('btnEn5').onclick=function(){log('Se mostrará en 5 segundos. Puedes cambiar de pestaña.');setTimeout(mostrar,5000);};
+  $('btnSim').onclick=function(){
+    pedir().then(function(r){pintar();if(r!=='granted'){log('Permiso '+r+'.');return;}
+      return registro().then(function(reg){reg.active.postMessage({tipo:'simular-push',datos:datos()});log('Mensaje push simulado enviado al service worker.');});});
+  };
+  function b64(s){var p='='.repeat((4-s.length%4)%4),b=(s+p).replace(/-/g,'+').replace(/_/g,'/'),r=atob(b),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o;}
+  $('btnSub').onclick=function(){
+    var k=$('vapid').value.trim();if(!k){log('Pega primero la clave pública VAPID.');return;}
+    pedir().then(function(r){pintar();if(r!=='granted'){log('Permiso '+r+'.');return;}
+      return registro().then(function(reg){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k)});})
+        .then(function(s){$('sub').textContent=JSON.stringify(s.toJSON(),null,2);log('Suscripción creada. Copia el JSON al servidor.');});
+    }).catch(function(e){log('Error al suscribir: '+e.message);});
+  };
+  if(soporta)registro().then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){if(s){$('sub').textContent=JSON.stringify(s.toJSON(),null,2);}}).catch(function(){});
+})();
+</script></body></html>
